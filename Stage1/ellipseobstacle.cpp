@@ -1,0 +1,69 @@
+#include "ellipseobstacle.h"
+#include "config.h"
+#include "graphics.h"
+#include <algorithm>
+#include <cmath>
+
+EllipseObstacle::EllipseObstacle(const Box& box)
+	: Obstacle(box), radius_x(box.width / 2.0f), radius_y(box.height / 2.0f)
+{
+}
+
+bool EllipseObstacle::blocks(float px, float py, float half_size) const
+{
+	// How far the square of the player is from the centre of the ellipse
+	// (0 when the centre is inside the square)
+	const float dx = std::max(std::fabs(px - x) - half_size, 0.0f);
+	const float dy = std::max(std::fabs(py - y) - half_size, 0.0f);
+
+	// Inside the ellipse equation: (dx/rx)^2 + (dy/ry)^2 <= 1
+	const float nx = dx / radius_x;
+	const float ny = dy / radius_y;
+	return nx * nx + ny * ny <= 1.0f;
+}
+
+void EllipseObstacle::draw()
+{
+	if (DEBUG_DRAW_COLLISION_BOXES)
+	{
+		graphics::Brush zone;
+		zone.outline_opacity = 0.6f;
+		zone.outline_width = 1.0f;
+		zone.outline_color[0] = 1.0f;
+		zone.outline_color[1] = 1.0f;
+		zone.outline_color[2] = 1.0f;
+
+		// Outline of the area the player cannot enter: for each direction, find
+		// (by halving) how far from the centre the player is still blocked
+		const int points = 64;
+		const float max_distance = std::max(radius_x, radius_y) + PLAYER_COLLISION_HALF_SIZE * 2.0f;
+		float previous_x = 0.0f;
+		float previous_y = 0.0f;
+		for (int i = 0; i <= points; i++)
+		{
+			const float angle = 6.2831853f * i / points;
+			const float dir_x = std::cos(angle);
+			const float dir_y = std::sin(angle);
+
+			float inside = 0.0f;
+			float outside = max_distance;
+			for (int step = 0; step < 16; step++)
+			{
+				const float middle = (inside + outside) / 2.0f;
+				if (blocks(x + dir_x * middle, y + dir_y * middle, PLAYER_COLLISION_HALF_SIZE))
+					inside = middle;
+				else
+					outside = middle;
+			}
+
+			const float point_x = x + dir_x * inside;
+			const float point_y = y + dir_y * inside;
+			if (i > 0)
+				graphics::drawLine(previous_x, previous_y, point_x, point_y, zone);
+			previous_x = point_x;
+			previous_y = point_y;
+		}
+	}
+
+	WorldObject::draw();
+}
