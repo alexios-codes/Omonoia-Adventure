@@ -8,5 +8,5 @@ protected:
 	void buildObjects() override;
 
 public:
-	OmoniaScene();
+	OmoniaScene(Wallet& wallet, Inventory& inventory);
 };

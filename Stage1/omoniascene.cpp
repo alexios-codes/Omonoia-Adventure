@@ -5,8 +5,8 @@
 #include "bottle.h"
 #include "metroentrance.h"
 
-OmoniaScene::OmoniaScene()
-	: LocationScene("omonia_bg.png")
+OmoniaScene::OmoniaScene(Wallet& wallet, Inventory& inventory)
+	: LocationScene("omonia_bg.png", wallet, inventory)
 {
 }
 

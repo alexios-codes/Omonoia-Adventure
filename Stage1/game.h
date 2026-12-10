@@ -1,5 +1,10 @@
 #pragma once
 #include "scene.h"
+#include "wallet.h"
+#include "inventory.h"
+#include "coincounter.h"
+#include "inventoryscreen.h"
+#include "config.h"
 #include <map>
 #include <memory>
 
@@ -10,6 +15,16 @@ class Game
 	std::map<SceneId, std::unique_ptr<Scene>> scenes;
 	SceneId current_scene = SceneId::Title;
 
+	// What the player has. It is here, and not in a location, so it is the same everywhere.
+	// The coins are not in the inventory: the wallet is separate.
+	Wallet wallet{ START_COINS };
+	Inventory inventory;
+
+	// What is shown over every scene
+	CoinCounter coin_counter{ wallet };           // always visible, top right
+	InventoryScreen inventory_screen{ inventory };   // visible only after pressing "i"
+	bool i_was_down = false;                      // to react once per press of the "i" key
+
 	// A scene change is done in two halves: the screen fades to black (Out),
 	// the scene is switched while it is black, and then it fades back in (In)
 	enum class Fade { None, Out, In };
@@ -18,6 +33,7 @@ class Game
 	SceneId pending_scene = SceneId::None;   // the scene we are fading to
 
 	void changeScene(SceneId next);
+	void updateInventoryKey();
 	void updateFade(float dt);
 	void drawFade() const;
 

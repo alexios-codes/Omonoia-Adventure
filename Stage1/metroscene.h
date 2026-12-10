@@ -8,5 +8,5 @@ protected:
 	void buildObjects() override;
 
 public:
-	MetroScene();
+	MetroScene(Wallet& wallet, Inventory& inventory);
 };

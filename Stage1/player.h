@@ -1,6 +1,8 @@
 #pragma once
 #include "gameobject.h"
 #include "worldobject.h"
+#include "wallet.h"
+#include "inventory.h"
 #include "config.h"
 #include <string>
 
@@ -10,6 +12,10 @@ class Player : public GameObject
 {
 	// The objects of the current location (owned by the scene, not by the player)
 	const ObjectList& objects;
+
+	// What the player has (shared by the whole game, see Game)
+	Wallet& wallet;
+	Inventory& inventory;
 
 	// Current position in the canvas
 	// Where the player appears in the location
@@ -47,10 +53,13 @@ class Player : public GameObject
 	std::string currentTexture() const;
 
 public:
-	Player(const ObjectList& objects, float start_x, float start_y);
+	Player(const ObjectList& objects, Wallet& wallet, Inventory& inventory, float start_x, float start_y);
 
 	// Cancels the current walk: the player stands still where it is
 	void stopMoving();
+
+	Wallet& getWallet() { return wallet; }
+	Inventory& getInventory() { return inventory; }
 
 	float getX() const { return pos_x; }
 	float getY() const { return pos_y; }

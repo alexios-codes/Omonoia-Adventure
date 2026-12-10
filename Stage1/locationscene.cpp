@@ -2,7 +2,8 @@
 #include "config.h"
 #include "graphics.h"
 
-LocationScene::LocationScene(const std::string& background_texture)
+LocationScene::LocationScene(const std::string& background_texture, Wallet& wallet, Inventory& inventory)
+	: wallet(wallet), inventory(inventory)
 {
 	// The background fills the whole canvas
 	background = std::make_unique<StaticImage>(background_texture,
@@ -30,7 +31,7 @@ void LocationScene::update(float dt)
 	// The player is created only once, after a short delay since the program started
 	if (!player && graphics::getGlobalTime() > PLAYER_SPAWN_DELAY_MS)
 	{
-		player = std::make_unique<Player>(objects, player_start_x, player_start_y);
+		player = std::make_unique<Player>(objects, wallet, inventory, player_start_x, player_start_y);
 		player->init();
 	}
 

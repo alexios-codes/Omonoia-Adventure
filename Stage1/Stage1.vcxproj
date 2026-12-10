@@ -152,9 +152,11 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="coincounter.cpp" />
     <ClCompile Include="doorway.cpp" />
     <ClCompile Include="ellipseobstacle.cpp" />
     <ClCompile Include="game.cpp" />
+    <ClCompile Include="inventoryscreen.cpp" />
     <ClCompile Include="locationscene.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="metroscene.cpp" />
@@ -170,12 +172,16 @@
     <ClInclude Include="bench.h" />
     <ClInclude Include="bottle.h" />
     <ClInclude Include="box.h" />
+    <ClInclude Include="coincounter.h" />
     <ClInclude Include="config.h" />
     <ClInclude Include="doorway.h" />
     <ClInclude Include="ellipseobstacle.h" />
     <ClInclude Include="fountain.h" />
     <ClInclude Include="game.h" />
     <ClInclude Include="gameobject.h" />
+    <ClInclude Include="inventory.h" />
+    <ClInclude Include="inventoryscreen.h" />
+    <ClInclude Include="item.h" />
     <ClInclude Include="kiosk.h" />
     <ClInclude Include="locationscene.h" />
     <ClInclude Include="metroentrance.h" />
@@ -187,6 +193,7 @@
     <ClInclude Include="staticimage.h" />
     <ClInclude Include="storyscene.h" />
     <ClInclude Include="titlescene.h" />
+    <ClInclude Include="wallet.h" />
     <ClInclude Include="worldobject.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -43,6 +43,15 @@
 // Scene changes fade to black and back: this is the duration of each half, in milliseconds
 #define FADE_DURATION_MS 250.0f
 
+// The coins the player has when the game starts
+#define START_COINS 1
+
+// Number of slots of the inventory
+#define INVENTORY_SLOTS 7
+
+// The font of the texts of the game (in the assets folder)
+#define UI_FONT "JetBrainsMono-Bold.ttf"
+
 // Show a thin white outline of the area each obstacle forbids to the player (debug helper).
 // false = the collision boxes are invisible.
 #define DEBUG_DRAW_COLLISION_BOXES false

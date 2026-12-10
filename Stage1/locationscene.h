@@ -3,6 +3,8 @@
 #include "staticimage.h"
 #include "worldobject.h"
 #include "player.h"
+#include "wallet.h"
+#include "inventory.h"
 #include <memory>
 #include <string>
 #include <utility>
@@ -14,6 +16,10 @@ class LocationScene : public Scene
 {
 protected:
 	std::unique_ptr<StaticImage> background;
+
+	// The coins and the inventory of the player (owned by Game, shared by all the locations)
+	Wallet& wallet;
+	Inventory& inventory;
 
 	// Declared before the player: the player keeps a reference to this list,
 	// so it must be destroyed first
@@ -38,11 +44,12 @@ protected:
 		return reference;
 	}
 
-	explicit LocationScene(const std::string& background_texture);
+	LocationScene(const std::string& background_texture, Wallet& wallet, Inventory& inventory);
 
 public:
 	void init() override;
 	void enter() override;
+	bool usesInventory() const override { return true; }
 	void update(float dt) override;
 	void draw() override;
 };
