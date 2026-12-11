@@ -8,6 +8,10 @@ class EllipseObstacle : public Obstacle
 	float radius_x;
 	float radius_y;
 
+protected:
+	bool contains(float px, float py, float margin) const override;
+	void drawGlow() const override;
+
 public:
 	explicit EllipseObstacle(const Box& box);
 

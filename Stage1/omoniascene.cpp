@@ -26,7 +26,8 @@ void OmoniaScene::buildObjects()
 	add<Fountain>(boxFromImage(550.0f, 230.0f, 730.0f, 410.0f));
 
 	// The bottle on the bottom left bench (added after the bench, so its glow is drawn over it)
-	add<Bottle>(boxFromImage(478.0f, 574.0f, 528.0f, 598.0f));
+	// (the second box is the piece of bench that covers the bottle after it is picked up)
+	add<Bottle>(boxFromImage(478.0f, 574.0f, 528.0f, 598.0f), boxFromImage(474.0f, 572.0f, 534.0f, 608.0f));
 
 	// Both metro entrances lead to the metro station
 	auto go_to_metro = [this]() { requestScene(SceneId::Metro); };

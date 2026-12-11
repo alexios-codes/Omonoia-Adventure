@@ -3,6 +3,9 @@
 #include "box.h"
 #include <memory>
 #include <vector>
+#include "graphics.h"
+
+class Player;
 
 // Base class of everything that is placed inside a location: benches, the kiosk, the
 // fountain, entrances, items lying around...
@@ -21,15 +24,19 @@ protected:
 	// True while the player is close to the object AND the mouse is over it: it glows
 	bool highlighted = false;
 
-	// True if the point is inside the rectangle of the object, made bigger by margin
-	bool contains(float px, float py, float margin) const;
+	// True if the point is inside the shape of the object, made bigger by margin
+	virtual bool contains(float px, float py, float margin) const;
 
 	// Updates 'highlighted' from the position of the player and of the mouse.
 	// Returns true if the object was also clicked with the left mouse button.
 	bool updateHighlight(float player_x, float player_y);
 
-	// White border around the rectangle of the object
-	void drawGlow() const;
+	// White border around the object
+	virtual void drawGlow() const;
+
+	// The look of one layer of the glow (0 is the sharp outline, the next ones are fainter)
+	static const int GLOW_LAYERS = 4;
+	graphics::Brush glowBrush(int layer) const;
 
 public:
 	explicit WorldObject(const Box& box);
@@ -38,8 +45,9 @@ public:
 	// given half size cannot be there because of this object
 	virtual bool blocks(float px, float py, float half_size) const;
 
-	// Called every frame, after the player moved, with the position of the player
-	virtual void interact(float player_x, float player_y);
+	// Called every frame, after the player moved. The object can look at the player
+	// (position, inventory, coins...) and react
+	virtual void interact(Player& player);
 
 	void init() override;
 	void update(float dt) override;

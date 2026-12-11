@@ -22,6 +22,39 @@ bool EllipseObstacle::blocks(float px, float py, float half_size) const
 	return nx * nx + ny * ny <= 1.0f;
 }
 
+bool EllipseObstacle::contains(float px, float py, float margin) const
+{
+	// The ellipse made bigger by margin
+	const float nx = (px - x) / (radius_x + margin);
+	const float ny = (py - y) / (radius_y + margin);
+	return nx * nx + ny * ny <= 1.0f;
+}
+
+void EllipseObstacle::drawGlow() const
+{
+	// The same layers as the rectangles, but each one is an ellipse made of short lines
+	const float spread = 2.0f;   // how much the radius grows per layer (the rectangles grow 2 on each side)
+	const int points = 64;
+	for (int layer = 0; layer < GLOW_LAYERS; layer++)
+	{
+		const graphics::Brush brush = glowBrush(layer);
+		const float rx = radius_x + layer * spread;
+		const float ry = radius_y + layer * spread;
+
+		float previous_x = x + rx;
+		float previous_y = y;
+		for (int i = 1; i <= points; i++)
+		{
+			const float angle = 6.2831853f * i / points;
+			const float point_x = x + rx * std::cos(angle);
+			const float point_y = y + ry * std::sin(angle);
+			graphics::drawLine(previous_x, previous_y, point_x, point_y, brush);
+			previous_x = point_x;
+			previous_y = point_y;
+		}
+	}
+}
+
 void EllipseObstacle::draw()
 {
 	if (DEBUG_DRAW_COLLISION_BOXES)

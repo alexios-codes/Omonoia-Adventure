@@ -49,7 +49,7 @@ protected:
 public:
 	void init() override;
 	void enter() override;
-	bool usesInventory() const override { return true; }
+	bool isGameplay() const override { return true; }
 	void update(float dt) override;
 	void draw() override;
 };

@@ -51,6 +51,13 @@ public:
 		return false;
 	}
 
+	// Puts the item in a given slot, replacing what was there (nothing happens if the slot does not exist)
+	void set(int slot, std::shared_ptr<Item> item)
+	{
+		if (isValidSlot(slot))
+			slots[slot] = std::move(item);
+	}
+
 	// Takes the item out of a slot and returns it (nullptr if the slot was empty)
 	std::shared_ptr<Item> remove(int slot)
 	{

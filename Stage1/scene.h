@@ -25,8 +25,9 @@ public:
 	// Called every time the scene becomes the active one
 	virtual void enter() {}
 
-	// True if the player can open the inventory ("i" key) while this scene is active
-	virtual bool usesInventory() const { return false; }
+	// True for the scenes where the game is played (the locations): they show the coin counter
+	// and the player can open the inventory ("i" key). False for the title and the story.
+	virtual bool isGameplay() const { return false; }
 
 	// Used by the Game: returns the scene that was asked for (or None) and clears the request
 	SceneId takeRequestedScene()

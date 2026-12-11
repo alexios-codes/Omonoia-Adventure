@@ -53,6 +53,12 @@ void Game::updateFade(float dt)
 	}
 }
 
+bool Game::inGameplay() const
+{
+	const auto it = scenes.find(current_scene);
+	return it != scenes.end() && it->second->isGameplay();
+}
+
 void Game::updateInventoryKey()
 {
 	// The key is "held down" for many frames: react only on the frame it goes down
@@ -64,8 +70,7 @@ void Game::updateInventoryKey()
 		return;
 
 	// The inventory exists only inside the locations, and not in the middle of a scene change
-	auto it = scenes.find(current_scene);
-	if (fade != Fade::None || it == scenes.end() || !it->second->usesInventory())
+	if (fade != Fade::None || !inGameplay())
 		return;
 
 	inventory_screen.toggle();
@@ -99,6 +104,7 @@ void Game::update(float dt)
 	const SceneId next = it->second->takeRequestedScene();
 	if (next != SceneId::None && scenes.count(next) > 0)
 	{
+		fade_keeps_counter = it->second->isGameplay() && scenes.at(next)->isGameplay();
 		pending_scene = next;
 		fade = Fade::Out;
 		fade_time = 0.0f;
@@ -131,12 +137,19 @@ void Game::draw()
 	if (it != scenes.end())
 		it->second->draw();
 
+	// The counter exists only while the game is played, not in the title and the story.
+	// It is drawn under the fade when the game starts, so it appears together with the scene
+	const bool show_counter = inGameplay();
+	const bool counter_over_fade = (fade == Fade::None) || fade_keeps_counter;
+	if (show_counter && !counter_over_fade)
+		coin_counter.draw();
+
 	// The inventory window, if it is open, covers the game
 	inventory_screen.draw();
 
-	// The fade covers the game, but not the coin counter
 	drawFade();
 
-	// The coin counter is always visible, over everything else
-	coin_counter.draw();
+	// Between two game scenes the counter stays visible during the fade
+	if (show_counter && counter_over_fade)
+		coin_counter.draw();
 }

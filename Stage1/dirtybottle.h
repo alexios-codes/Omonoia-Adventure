@@ -1,0 +1,14 @@
+#pragma once
+#include "item.h"
+#include "cleanbottle.h"
+
+// The bottle that was lying on the bench. The fountain can wash it.
+class DirtyBottle : public Item
+{
+public:
+	DirtyBottle() : Item("Dirty bottle", "bottle_dirty.png") {}
+
+	bool canBeWashed() const override { return true; }
+
+	std::shared_ptr<Item> washed() const override { return std::make_shared<CleanBottle>(); }
+};

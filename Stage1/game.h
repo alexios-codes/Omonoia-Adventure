@@ -23,7 +23,11 @@ class Game
 	// What is shown over every scene
 	CoinCounter coin_counter{ wallet };           // always visible, top right
 	InventoryScreen inventory_screen{ inventory };   // visible only after pressing "i"
-	bool i_was_down = false;                      // to react once per press of the "i" key
+	bool i_was_down = false;
+
+	// True during a fade between two game scenes: then the counter stays over the fade.
+	// When the game starts or ends, the counter fades together with the scene.
+	bool fade_keeps_counter = false;                      // to react once per press of the "i" key
 
 	// A scene change is done in two halves: the screen fades to black (Out),
 	// the scene is switched while it is black, and then it fades back in (In)
@@ -34,6 +38,7 @@ class Game
 
 	void changeScene(SceneId next);
 	void updateInventoryKey();
+	bool inGameplay() const;   // is the active scene one where the game is played?
 	void updateFade(float dt);
 	void drawFade() const;
 

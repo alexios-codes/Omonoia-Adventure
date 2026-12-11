@@ -9,6 +9,7 @@ static const float PANEL_HEIGHT = 48.0f;
 static const float TEXT_SIZE = 26.0f;     // height of the digits
 static const float DIGIT_WIDTH = 0.6f;    // width of a digit of the font, relative to its size
 static const float COIN_RADIUS = 14.0f;
+static const float PANEL_OPACITY = 0.0f; // 0 = no background at all, 1 = solid black
 
 CoinCounter::CoinCounter(const Wallet& wallet)
 	: wallet(wallet)
@@ -34,14 +35,18 @@ void CoinCounter::draw()
 	const float panel_left = CANVAS_WIDTH - MARGIN - panel_width;
 	const float center_y = MARGIN + PANEL_HEIGHT / 2.0f;
 
-	// Dark transparent background, so the number can be read over any picture
-	graphics::Brush panel;
-	panel.fill_color[0] = 0.0f;
-	panel.fill_color[1] = 0.0f;
-	panel.fill_color[2] = 0.0f;
-	panel.fill_opacity = 0.5f;
-	panel.outline_opacity = 0.0f;
-	graphics::drawRect(panel_left + panel_width / 2.0f, center_y, panel_width, PANEL_HEIGHT, panel);
+	// Background of the counter: by default there is none, the coin and the number sit directly
+	// on the picture. Raise PANEL_OPACITY to get a dark see-through panel.
+	if (PANEL_OPACITY > 0.0f)
+	{
+		graphics::Brush panel;
+		panel.fill_color[0] = 0.0f;
+		panel.fill_color[1] = 0.0f;
+		panel.fill_color[2] = 0.0f;
+		panel.fill_opacity = PANEL_OPACITY;
+		panel.outline_opacity = 0.0f;
+		graphics::drawRect(panel_left + panel_width / 2.0f, center_y, panel_width, PANEL_HEIGHT, panel);
+	}
 
 	// The coin: a gold disk with a ring inside it
 	graphics::Brush coin;
@@ -71,6 +76,15 @@ void CoinCounter::draw()
 	number.fill_color[2] = 1.0f;
 	number.outline_opacity = 0.0f;
 
-	// drawText wants the lower left corner of the text, so it is placed lower than the centre
-	graphics::drawText(panel_left + 50.0f, center_y + TEXT_SIZE * 0.36f, TEXT_SIZE, text, number);
+	// drawText wants the lower left corner of the text, so it is placed lower than the centre.
+	// A dark copy of the number, a little lower and to the right, keeps it readable on any picture.
+	const float text_x = panel_left + 50.0f;
+	const float text_y = center_y + TEXT_SIZE * 0.36f;
+	graphics::Brush shadow = number;
+	shadow.fill_color[0] = 0.0f;
+	shadow.fill_color[1] = 0.0f;
+	shadow.fill_color[2] = 0.0f;
+	shadow.fill_opacity = 0.75f;
+	graphics::drawText(text_x + 2.0f, text_y + 2.0f, TEXT_SIZE, text, shadow);
+	graphics::drawText(text_x, text_y, TEXT_SIZE, text, number);
 }

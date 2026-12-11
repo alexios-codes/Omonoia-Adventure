@@ -24,7 +24,7 @@
 // Size of the invisible square that collides with the obstacles (half of its side).
 // It is much smaller than the sprite, so the player can walk close to the objects and the
 // forbidden area around each obstacle is small. Bigger value = harder to pass between things.
-#define PLAYER_COLLISION_HALF_SIZE 15.0f
+#define PLAYER_COLLISION_HALF_SIZE 25.0f
 
 // Where the player starts inside a location
 #define PLAYER_START_X (CANVAS_WIDTH / 2.0f)

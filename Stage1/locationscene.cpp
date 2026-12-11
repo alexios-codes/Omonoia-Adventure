@@ -41,7 +41,7 @@ void LocationScene::update(float dt)
 
 		// Let the objects react to the player (glow, doors, ...)
 		for (auto& object : objects)
-			object->interact(player->getX(), player->getY());
+			object->interact(*player);
 	}
 }
 

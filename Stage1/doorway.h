@@ -13,5 +13,5 @@ class Doorway : public Obstacle
 public:
 	Doorway(const Box& box, std::function<void()> on_use);
 
-	void interact(float player_x, float player_y) override;
+	void interact(Player& player) override;
 };

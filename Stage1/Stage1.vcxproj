@@ -152,9 +152,11 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="bottle.cpp" />
     <ClCompile Include="coincounter.cpp" />
     <ClCompile Include="doorway.cpp" />
     <ClCompile Include="ellipseobstacle.cpp" />
+    <ClCompile Include="fountain.cpp" />
     <ClCompile Include="game.cpp" />
     <ClCompile Include="inventoryscreen.cpp" />
     <ClCompile Include="locationscene.cpp" />
@@ -172,8 +174,10 @@
     <ClInclude Include="bench.h" />
     <ClInclude Include="bottle.h" />
     <ClInclude Include="box.h" />
+    <ClInclude Include="cleanbottle.h" />
     <ClInclude Include="coincounter.h" />
     <ClInclude Include="config.h" />
+    <ClInclude Include="dirtybottle.h" />
     <ClInclude Include="doorway.h" />
     <ClInclude Include="ellipseobstacle.h" />
     <ClInclude Include="fountain.h" />

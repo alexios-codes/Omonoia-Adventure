@@ -16,7 +16,7 @@ class StaticImage : public GameObject
 public:
 	// texture_file is a file name inside the assets folder
 	StaticImage(const std::string& texture_file, float center_x, float center_y,
-		float width, float height, bool outline = true);
+		float width, float height, bool outline = false);
 
 	void init() override;
 	void update(float dt) override;

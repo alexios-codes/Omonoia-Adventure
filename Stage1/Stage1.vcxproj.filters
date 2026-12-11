@@ -60,6 +60,12 @@
     <ClCompile Include="coincounter.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="bottle.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="fountain.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="bench.h">
@@ -138,6 +144,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="inventory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="dirtybottle.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="cleanbottle.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
