@@ -6,7 +6,8 @@ enum class OverlayId
 {
 	None,
 	Inventory,
-	Kiosk
+	Kiosk,
+	TicketMachine
 };
 
 // A window drawn over the game: the inventory, the window of the kiosk...

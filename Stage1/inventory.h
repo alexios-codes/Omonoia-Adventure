@@ -33,6 +33,16 @@ public:
 
 	bool isFull() const { return count() == INVENTORY_SLOTS; }
 
+	// True if at least one slot holds an item of type T (or derived from T), e.g. has<Ticket>()
+	template <class T>
+	bool has() const
+	{
+		for (const auto& slot : slots)
+			if (std::dynamic_pointer_cast<const T>(slot))
+				return true;
+		return false;
+	}
+
 	// Puts the item in the first empty slot. Returns false (and changes nothing)
 	// if there is no empty slot
 	bool add(std::shared_ptr<Item> item)

@@ -50,7 +50,13 @@
 #define MESSAGE_DURATION_MS 2800.0f
 
 // The coins the kiosk pays for a clean bottle
-#define CLEAN_BOTTLE_PRICE 2
+#define CLEAN_BOTTLE_PRICE 1
+
+// The coins a ticket of the metro costs
+#define TICKET_PRICE 2
+
+// What the salesman of the kiosk says when the player has nothing to sell (and nothing he refuses)
+#define KIOSK_GREETING "I buy empty glass bottles!"
 
 // Number of slots of the inventory
 #define INVENTORY_SLOTS 7

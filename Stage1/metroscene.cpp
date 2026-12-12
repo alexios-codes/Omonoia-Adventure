@@ -27,10 +27,11 @@ void MetroScene::buildObjects()
 	add<MetroExit>(boxFromImage(0.0f, 220.0f, 175.0f, 465.0f), go_to_omonia);
 	add<MetroExit>(boxFromImage(1115.0f, 228.0f, 1280.0f, 467.0f), go_to_omonia);
 
-	// The three ticket machines
-	add<TicketMachine>(boxFromImage(521.0f, 88.0f, 599.0f, 173.0f));
-	add<TicketMachine>(boxFromImage(604.0f, 88.0f, 679.0f, 175.0f));
-	add<TicketMachine>(boxFromImage(684.0f, 88.0f, 761.0f, 178.0f));
+	// The three ticket machines (clicking on one, with enough coins, opens the window to buy a ticket)
+	auto open_ticket_machine = [this]() { requestOverlay(OverlayId::TicketMachine); };
+	add<TicketMachine>(boxFromImage(521.0f, 88.0f, 599.0f, 173.0f), open_ticket_machine);
+	add<TicketMachine>(boxFromImage(604.0f, 88.0f, 679.0f, 175.0f), open_ticket_machine);
+	add<TicketMachine>(boxFromImage(684.0f, 88.0f, 761.0f, 178.0f), open_ticket_machine);
 
 	// The two crates
 	add<Crate>(boxFromImage(266.0f, 165.0f, 339.0f, 241.0f));

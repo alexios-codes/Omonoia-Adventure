@@ -32,4 +32,11 @@ public:
 	// How many coins the kiosk pays for the item. 0 means that it cannot be sold
 	virtual int getSellPrice() const { return 0; }
 	bool canBeSold() const { return getSellPrice() > 0; }
+
+	// What the salesman of the kiosk says when he sees this item and does not buy it
+	// ("" = he has nothing special to say about it)
+	virtual std::string getKioskReaction() const { return ""; }
+
+	// What the player thinks, after leaving the kiosk, if the salesman refused this item
+	virtual std::string getKioskThought() const { return ""; }
 };

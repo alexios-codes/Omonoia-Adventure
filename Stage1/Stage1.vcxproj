@@ -172,6 +172,11 @@
     <ClCompile Include="storyscene.cpp" />
     <ClCompile Include="titlescene.cpp" />
     <ClCompile Include="worldobject.cpp" />
+    <ClCompile Include="shopscreen.cpp" />
+    <ClCompile Include="salesman.cpp" />
+    <ClCompile Include="ticketmachinescreen.cpp" />
+    <ClCompile Include="ticketmachine.cpp" />
+    <ClCompile Include="turnstilegates.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="bench.h" />
@@ -209,6 +214,10 @@
     <ClInclude Include="overlay.h" />
     <ClInclude Include="uistyle.h" />
     <ClInclude Include="worldobject.h" />
+    <ClInclude Include="shopscreen.h" />
+    <ClInclude Include="salesman.h" />
+    <ClInclude Include="ticketmachinescreen.h" />
+    <ClInclude Include="ticket.h" />
     <ClInclude Include="ticketmachine.h" />
     <ClInclude Include="crate.h" />
     <ClInclude Include="validator.h" />

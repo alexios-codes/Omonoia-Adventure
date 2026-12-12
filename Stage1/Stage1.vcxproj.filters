@@ -194,6 +194,21 @@
     <ClInclude Include="turnstilegates.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClCompile Include="shopscreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="salesman.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ticketmachinescreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ticketmachine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="turnstilegates.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClInclude Include="beggar.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -204,6 +219,18 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="metroexit.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="shopscreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="salesman.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ticketmachinescreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ticket.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

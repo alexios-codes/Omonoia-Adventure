@@ -13,4 +13,8 @@ public:
 	std::shared_ptr<Item> washed() const override { return std::make_shared<CleanBottle>(); }
 
 	std::string washMessage() const override { return "The bottle has been washed!"; }
+
+	std::string getKioskReaction() const override { return "What's that!? I only buy clean bottles!"; }
+
+	std::string getKioskThought() const override { return "I need to find a way to clean this bottle"; }
 };
