@@ -21,10 +21,12 @@ void Game::init()
 	inventory_screen.init();
 	kiosk_screen.init();
 	ticket_machine_screen.init();
+	homeless_man_screen.init();
 
 	overlays[OverlayId::Inventory] = &inventory_screen;
 	overlays[OverlayId::Kiosk] = &kiosk_screen;
 	overlays[OverlayId::TicketMachine] = &ticket_machine_screen;
+	overlays[OverlayId::HomelessMan] = &homeless_man_screen;
 
 	// The game starts from the title screen
 	changeScene(SceneId::Title);

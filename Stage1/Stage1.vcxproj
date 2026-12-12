@@ -172,6 +172,7 @@
     <ClCompile Include="storyscene.cpp" />
     <ClCompile Include="titlescene.cpp" />
     <ClCompile Include="worldobject.cpp" />
+    <ClCompile Include="homelessmanscreen.cpp" />
     <ClCompile Include="shopscreen.cpp" />
     <ClCompile Include="salesman.cpp" />
     <ClCompile Include="ticketmachinescreen.cpp" />
@@ -214,6 +215,7 @@
     <ClInclude Include="overlay.h" />
     <ClInclude Include="uistyle.h" />
     <ClInclude Include="worldobject.h" />
+    <ClInclude Include="homelessmanscreen.h" />
     <ClInclude Include="shopscreen.h" />
     <ClInclude Include="salesman.h" />
     <ClInclude Include="ticketmachinescreen.h" />

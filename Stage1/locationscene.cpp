@@ -33,6 +33,7 @@ void LocationScene::update(float dt)
 	{
 		player = std::make_unique<Player>(objects, context, player_start_x, player_start_y);
 		player->init();
+		onPlayerSpawned();
 	}
 
 	if (player)

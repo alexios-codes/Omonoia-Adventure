@@ -44,8 +44,8 @@ void MetroScene::buildObjects()
 	// The turnstiles and the escalators to the trains
 	add<TurnstileGates>(boxFromImage(411.0f, 390.0f, 828.0f, 628.0f));
 
-	// The man sitting on the floor (bottom left)
-	add<Beggar>(boxFromImage(191.0f, 509.0f, 399.0f, 627.0f));
+	// The man sitting on the floor (bottom left): clicking on him (when close) opens his window
+	add<Beggar>(boxFromImage(191.0f, 509.0f, 399.0f, 627.0f), [this]() { requestOverlay(OverlayId::HomelessMan); });
 
 	// The wet floor sign and the round lid (right side)
 	add<WetFloorSign>(boxFromImage(891.0f, 463.0f, 941.0f, 525.0f));

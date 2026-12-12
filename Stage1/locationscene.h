@@ -42,6 +42,9 @@ protected:
 		return reference;
 	}
 
+	// Called once, at the moment the player appears in this location (does nothing by default)
+	virtual void onPlayerSpawned() {}
+
 	LocationScene(const std::string& background_texture, GameContext& context);
 
 public:

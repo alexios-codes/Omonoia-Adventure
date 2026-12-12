@@ -1,9 +1,13 @@
 #pragma once
-#include "obstacle.h"
+#include "clickableobstacle.h"
 
-// The man sitting on the floor with his things
-class Beggar : public Obstacle
+// The homeless man sitting on the floor of the metro station.
+// Clicking on him (when close) calls on_use, which opens his window.
+class Beggar : public ClickableObstacle
 {
 public:
-	explicit Beggar(const Box& box) : Obstacle(box) {}
+	Beggar(const Box& box, std::function<void()> on_use)
+		: ClickableObstacle(box, std::move(on_use))
+	{
+	}
 };

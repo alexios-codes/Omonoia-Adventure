@@ -209,6 +209,9 @@
     <ClCompile Include="turnstilegates.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="homelessmanscreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClInclude Include="beggar.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -231,6 +234,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="ticket.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="homelessmanscreen.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

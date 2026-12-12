@@ -1,6 +1,6 @@
 #include "graphics.h"
 #include "game.h"
-#include "config.h"
+#include "config.h"++
 
 void update(float ms)
 {

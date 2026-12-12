@@ -10,6 +10,11 @@ OmoniaScene::OmoniaScene(GameContext& context)
 {
 }
 
+void OmoniaScene::onPlayerSpawned()
+{
+	context.messages.show("I need to get out of here...");
+}
+
 void OmoniaScene::buildObjects()
 {
 	// Every boxFromImage(left, top, right, bottom) is measured in pixels of omonia_bg.png (1280x720)

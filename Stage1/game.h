@@ -7,6 +7,7 @@
 #include "inventoryscreen.h"
 #include "kioskscreen.h"
 #include "ticketmachinescreen.h"
+#include "homelessmanscreen.h"
 #include "messageboard.h"
 #include "overlay.h"
 #include "config.h"
@@ -34,6 +35,7 @@ class Game
 	InventoryScreen inventory_screen{ inventory };   // visible only after pressing "i"
 	KioskScreen kiosk_screen{ wallet, inventory, message_board };   // opened by clicking on the kiosk
 	TicketMachineScreen ticket_machine_screen{ wallet, inventory, message_board };   // opened by clicking on a ticket machine
+	HomelessManScreen homeless_man_screen{ wallet, message_board };   // opened by clicking on the homeless man
 	bool i_was_down = false;                      // to react once per press of the "i" key
 
 	// The windows drawn over the game. While one is open the scene below is paused.

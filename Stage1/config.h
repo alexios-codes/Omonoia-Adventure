@@ -55,6 +55,9 @@
 // The coins a ticket of the metro costs
 #define TICKET_PRICE 2
 
+// The coins the player gives to the homeless man each time
+#define BEGGAR_GIFT 1
+
 // What the salesman of the kiosk says when the player has nothing to sell (and nothing he refuses)
 #define KIOSK_GREETING "I buy empty glass bottles!"
 
