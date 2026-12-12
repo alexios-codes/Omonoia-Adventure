@@ -5,8 +5,8 @@
 #include "bottle.h"
 #include "metroentrance.h"
 
-OmoniaScene::OmoniaScene(Wallet& wallet, Inventory& inventory)
-	: LocationScene("omonia_bg.png", wallet, inventory)
+OmoniaScene::OmoniaScene(GameContext& context)
+	: LocationScene("omonia_bg.png", context)
 {
 }
 
@@ -14,7 +14,8 @@ void OmoniaScene::buildObjects()
 {
 	// Every boxFromImage(left, top, right, bottom) is measured in pixels of omonia_bg.png (1280x720)
 
-	add<Kiosk>(boxFromImage(379.0f, 9.0f, 501.0f, 101.0f));
+	// Clicking on the kiosk (when close) opens its sell window
+	add<Kiosk>(boxFromImage(379.0f, 9.0f, 501.0f, 101.0f), [this]() { requestOverlay(OverlayId::Kiosk); });
 
 	// Benches: top, bottom left, bottom right
 	add<Bench>(boxFromImage(768.0f, 21.0f, 912.0f, 61.0f));
@@ -35,4 +36,4 @@ void OmoniaScene::buildObjects()
 	// Left and right entrance
 	add<MetroEntrance>(boxFromImage(19.0f, 224.0f, 213.0f, 416.0f), go_to_metro);
 	add<MetroEntrance>(boxFromImage(1067.0f, 224.0f, 1261.0f, 416.0f), go_to_metro);
-}
+}

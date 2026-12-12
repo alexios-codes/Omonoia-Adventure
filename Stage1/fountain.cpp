@@ -24,7 +24,15 @@ void Fountain::interact(Player& player)
 		return;
 	}
 
-	// The item is replaced, in the same slot, by its clean version
-	if (clicked)
-		inventory.set(slot_to_wash, inventory.get(slot_to_wash)->washed());
-}
+	if (!clicked)
+		return;
+
+	// The item is replaced, in the same slot, by its clean version, and the player is told
+	const std::shared_ptr<Item> dirty = inventory.get(slot_to_wash);
+	const std::shared_ptr<Item> clean = dirty->washed();
+	if (!clean)
+		return;
+
+	inventory.set(slot_to_wash, clean);
+	player.getMessages().show(dirty->washMessage());
+}

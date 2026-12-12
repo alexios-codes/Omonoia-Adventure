@@ -3,8 +3,8 @@
 #include "graphics.h"
 #include <cmath>
 
-Player::Player(const ObjectList& objects, Wallet& wallet, Inventory& inventory, float start_x, float start_y)
-	: objects(objects), wallet(wallet), inventory(inventory), start_x(start_x), start_y(start_y),
+Player::Player(const ObjectList& objects, GameContext& context, float start_x, float start_y)
+	: objects(objects), context(context), start_x(start_x), start_y(start_y),
 	pos_x(start_x), pos_y(start_y), target_x(start_x), target_y(start_y)
 {
 }

@@ -11,4 +11,6 @@ public:
 	bool canBeWashed() const override { return true; }
 
 	std::shared_ptr<Item> washed() const override { return std::make_shared<CleanBottle>(); }
+
+	std::string washMessage() const override { return "The bottle has been washed!"; }
 };

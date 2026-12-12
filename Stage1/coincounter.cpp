@@ -1,6 +1,7 @@
 #include "coincounter.h"
 #include "config.h"
 #include "graphics.h"
+#include "uistyle.h"
 #include <string>
 
 // Layout of the counter, in canvas units
@@ -49,27 +50,11 @@ void CoinCounter::draw()
 	}
 
 	// The coin: a gold disk with a ring inside it
-	graphics::Brush coin;
-	coin.fill_color[0] = 1.0f;
-	coin.fill_color[1] = 0.82f;
-	coin.fill_color[2] = 0.15f;
-	coin.outline_color[0] = 0.75f;
-	coin.outline_color[1] = 0.5f;
-	coin.outline_color[2] = 0.05f;
-	coin.outline_width = 3.0f;
-	graphics::drawDisk(panel_left + 26.0f, center_y, COIN_RADIUS, coin);
-
-	graphics::Brush ring;
-	ring.fill_opacity = 0.0f;
-	ring.outline_color[0] = 0.85f;
-	ring.outline_color[1] = 0.62f;
-	ring.outline_color[2] = 0.1f;
-	ring.outline_width = 2.0f;
-	graphics::drawDisk(panel_left + 26.0f, center_y, COIN_RADIUS * 0.55f, ring);
+	ui::drawCoin(panel_left + 26.0f, center_y, COIN_RADIUS);
 
 	// The number. The font is set here every time, which costs nothing once it is loaded,
 	// so other parts of the game can use other fonts without breaking the counter.
-	graphics::setFont(assetPath(UI_FONT));
+	ui::useFont();
 	graphics::Brush number;
 	number.fill_color[0] = 1.0f;
 	number.fill_color[1] = 1.0f;
@@ -87,4 +72,4 @@ void CoinCounter::draw()
 	shadow.fill_opacity = 0.75f;
 	graphics::drawText(text_x + 2.0f, text_y + 2.0f, TEXT_SIZE, text, shadow);
 	graphics::drawText(text_x, text_y, TEXT_SIZE, text, number);
-}
+}

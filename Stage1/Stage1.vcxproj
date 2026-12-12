@@ -153,14 +153,17 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="bottle.cpp" />
+    <ClCompile Include="button.cpp" />
+    <ClCompile Include="clickableobstacle.cpp" />
     <ClCompile Include="coincounter.cpp" />
-    <ClCompile Include="doorway.cpp" />
     <ClCompile Include="ellipseobstacle.cpp" />
     <ClCompile Include="fountain.cpp" />
     <ClCompile Include="game.cpp" />
     <ClCompile Include="inventoryscreen.cpp" />
+    <ClCompile Include="kioskscreen.cpp" />
     <ClCompile Include="locationscene.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="messageboard.cpp" />
     <ClCompile Include="metroscene.cpp" />
     <ClCompile Include="obstacle.cpp" />
     <ClCompile Include="omoniascene.cpp" />
@@ -198,6 +201,13 @@
     <ClInclude Include="storyscene.h" />
     <ClInclude Include="titlescene.h" />
     <ClInclude Include="wallet.h" />
+    <ClInclude Include="button.h" />
+    <ClInclude Include="clickableobstacle.h" />
+    <ClInclude Include="gamecontext.h" />
+    <ClInclude Include="kioskscreen.h" />
+    <ClInclude Include="messageboard.h" />
+    <ClInclude Include="overlay.h" />
+    <ClInclude Include="uistyle.h" />
     <ClInclude Include="worldobject.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

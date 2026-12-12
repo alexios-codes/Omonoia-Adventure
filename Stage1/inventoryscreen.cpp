@@ -27,7 +27,7 @@ void InventoryScreen::update(float)
 
 void InventoryScreen::draw()
 {
-	if (!open)
+	if (!isOpen())
 		return;
 
 	const int slot_count = inventory.size();
@@ -105,4 +105,4 @@ void InventoryScreen::draw()
 	const float hint_width = hint.size() * DIGIT_WIDTH * HINT_SIZE;
 	text.fill_opacity = 0.6f;
 	graphics::drawText(panel_left + panel_width - PADDING - hint_width, title_baseline, HINT_SIZE, hint, text);
-}
+}

@@ -10,14 +10,19 @@ void Game::init()
 {
 	scenes[SceneId::Title] = std::make_unique<TitleScene>();
 	scenes[SceneId::Story] = std::make_unique<StoryScene>();
-	scenes[SceneId::Omonia] = std::make_unique<OmoniaScene>(wallet, inventory);
-	scenes[SceneId::Metro] = std::make_unique<MetroScene>(wallet, inventory);
+	scenes[SceneId::Omonia] = std::make_unique<OmoniaScene>(context);
+	scenes[SceneId::Metro] = std::make_unique<MetroScene>(context);
 
 	for (auto& entry : scenes)
 		entry.second->init();
 
 	coin_counter.init();
+	message_board.init();
 	inventory_screen.init();
+	kiosk_screen.init();
+
+	overlays[OverlayId::Inventory] = &inventory_screen;
+	overlays[OverlayId::Kiosk] = &kiosk_screen;
 
 	// The game starts from the title screen
 	changeScene(SceneId::Title);
@@ -73,11 +78,34 @@ void Game::updateInventoryKey()
 	if (fade != Fade::None || !inGameplay())
 		return;
 
+	// Another window (the kiosk) is open: the inventory cannot be opened over it
+	const Overlay* active = activeOverlay();
+	if (active && active != &inventory_screen)
+		return;
+
 	inventory_screen.toggle();
+}
+
+Overlay* Game::activeOverlay() const
+{
+	for (const auto& entry : overlays)
+		if (entry.second->isOpen())
+			return entry.second;
+	return nullptr;
+}
+
+void Game::openRequestedOverlay(Scene& scene)
+{
+	const auto it = overlays.find(scene.takeRequestedOverlay());
+	if (it != overlays.end())
+		it->second->show();
 }
 
 void Game::update(float dt)
 {
+	// Messages fade away with time, even while the game is paused or fading
+	message_board.update(dt);
+
 	updateInventoryKey();
 
 	// While fading out the scene is frozen, so the player cannot do anything else
@@ -91,11 +119,17 @@ void Game::update(float dt)
 	if (it == scenes.end())
 		return;
 
-	// The game is paused while the inventory is open
-	if (inventory_screen.isOpen())
+	// The game is paused while a window (inventory, kiosk) is open: only that window is updated
+	if (Overlay* overlay = activeOverlay())
+	{
+		overlay->update(dt);
 		return;
+	}
 
 	it->second->update(dt);
+
+	// The scene may ask for a window to open over it (e.g. the kiosk)
+	openRequestedOverlay(*it->second);
 
 	if (fade == Fade::In)
 		updateFade(dt);
@@ -144,12 +178,17 @@ void Game::draw()
 	if (show_counter && !counter_over_fade)
 		coin_counter.draw();
 
-	// The inventory window, if it is open, covers the game
-	inventory_screen.draw();
+	// The windows (inventory, kiosk), if one is open, cover the game
+	for (const auto& entry : overlays)
+		entry.second->draw();
+
+	// Messages ("The bottle has been washed!") are shown over the windows
+	if (show_counter)
+		message_board.draw();
 
 	drawFade();
 
 	// Between two game scenes the counter stays visible during the fade
 	if (show_counter && counter_over_fade)
 		coin_counter.draw();
-}
+}

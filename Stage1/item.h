@@ -25,4 +25,11 @@ public:
 
 	// The clean version of the item (only for items that can be washed)
 	virtual std::shared_ptr<Item> washed() const { return nullptr; }
-};
+
+	// The message shown when the item has just been washed
+	virtual std::string washMessage() const { return "The " + name + " has been washed!"; }
+
+	// How many coins the kiosk pays for the item. 0 means that it cannot be sold
+	virtual int getSellPrice() const { return 0; }
+	bool canBeSold() const { return getSellPrice() > 0; }
+};

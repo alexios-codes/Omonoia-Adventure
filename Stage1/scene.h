@@ -1,5 +1,6 @@
 #pragma once
 #include "gameobject.h"
+#include "overlay.h"
 
 // Identifies every scene (screen) of the game
 enum class SceneId
@@ -17,9 +18,13 @@ enum class SceneId
 class Scene : public GameObject
 {
 	SceneId requested = SceneId::None;
+	OverlayId requested_overlay = OverlayId::None;
 
 protected:
 	void requestScene(SceneId next) { requested = next; }
+
+	// Asks the game to open a window (overlay) over this scene
+	void requestOverlay(OverlayId overlay) { requested_overlay = overlay; }
 
 public:
 	// Called every time the scene becomes the active one
@@ -36,4 +41,12 @@ public:
 		requested = SceneId::None;
 		return next;
 	}
-};
+
+	// Used by the Game: returns the overlay that was asked for (or None) and clears the request
+	OverlayId takeRequestedOverlay()
+	{
+		const OverlayId overlay = requested_overlay;
+		requested_overlay = OverlayId::None;
+		return overlay;
+	}
+};

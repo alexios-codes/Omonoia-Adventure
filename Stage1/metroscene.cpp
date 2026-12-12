@@ -1,8 +1,8 @@
 #include "metroscene.h"
 #include "doorway.h"
 
-MetroScene::MetroScene(Wallet& wallet, Inventory& inventory)
-	: LocationScene("metro_bg.png", wallet, inventory)
+MetroScene::MetroScene(GameContext& context)
+	: LocationScene("metro_bg.png", context)
 {
 	// Appear on the open floor in the middle of the station
 	player_start_x = 500.0f;

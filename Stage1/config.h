@@ -46,6 +46,12 @@
 // The coins the player has when the game starts
 #define START_COINS 1
 
+// How long a message ("The bottle has been washed!") stays on the screen, in milliseconds
+#define MESSAGE_DURATION_MS 2800.0f
+
+// The coins the kiosk pays for a clean bottle
+#define CLEAN_BOTTLE_PRICE 2
+
 // Number of slots of the inventory
 #define INVENTORY_SLOTS 7
 
@@ -69,4 +75,4 @@ inline float imageToCanvasY(float image_y) { return image_y * CANVAS_HIGHT / BG_
 inline std::string assetPath(const std::string& file_name)
 {
 	return std::string(ASSET_PATH) + file_name;
-}
+}
