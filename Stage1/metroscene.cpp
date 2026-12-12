@@ -1,5 +1,12 @@
 #include "metroscene.h"
-#include "doorway.h"
+#include "metroexit.h"
+#include "ticketmachine.h"
+#include "crate.h"
+#include "validator.h"
+#include "turnstilegates.h"
+#include "beggar.h"
+#include "wetfloorsign.h"
+#include "manhole.h"
 
 MetroScene::MetroScene(GameContext& context)
 	: LocationScene("metro_bg.png", context)
@@ -16,9 +23,30 @@ void MetroScene::buildObjects()
 	// Both exits lead back to Omonia square
 	auto go_to_omonia = [this]() { requestScene(SceneId::Omonia); };
 
-	// Left and right exit
-	add<Doorway>(boxFromImage(0.0f, 248.0f, 152.0f, 442.0f), go_to_omonia);
-	add<Doorway>(boxFromImage(1128.0f, 248.0f, 1280.0f, 442.0f), go_to_omonia);
+	// Left and right exit (the escalators)
+	add<MetroExit>(boxFromImage(0.0f, 220.0f, 175.0f, 465.0f), go_to_omonia);
+	add<MetroExit>(boxFromImage(1115.0f, 228.0f, 1280.0f, 467.0f), go_to_omonia);
 
-	// More objects (ticket machines, gates, ...) will be added here
+	// The three ticket machines
+	add<TicketMachine>(boxFromImage(521.0f, 88.0f, 599.0f, 173.0f));
+	add<TicketMachine>(boxFromImage(604.0f, 88.0f, 679.0f, 175.0f));
+	add<TicketMachine>(boxFromImage(684.0f, 88.0f, 761.0f, 178.0f));
+
+	// The two crates
+	add<Crate>(boxFromImage(266.0f, 165.0f, 339.0f, 241.0f));
+	add<Crate>(boxFromImage(945.0f, 167.0f, 1018.0f, 236.0f));
+
+	// The two validators, left and right of the gates
+	add<Validator>(boxFromImage(375.0f, 355.0f, 421.0f, 410.0f));
+	add<Validator>(boxFromImage(819.0f, 358.0f, 864.0f, 408.0f));
+
+	// The turnstiles and the escalators to the trains
+	add<TurnstileGates>(boxFromImage(411.0f, 390.0f, 828.0f, 628.0f));
+
+	// The man sitting on the floor (bottom left)
+	add<Beggar>(boxFromImage(191.0f, 509.0f, 399.0f, 627.0f));
+
+	// The wet floor sign and the round lid (right side)
+	add<WetFloorSign>(boxFromImage(891.0f, 463.0f, 941.0f, 525.0f));
+	add<Manhole>(boxFromImage(1011.0f, 506.0f, 1063.0f, 558.0f));
 }

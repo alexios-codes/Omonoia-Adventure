@@ -55,6 +55,30 @@ void EllipseObstacle::drawGlow() const
 	}
 }
 
+void EllipseObstacle::drawDebugBox() const
+{
+	// Debug only: red outline of the ellipse itself
+	graphics::Brush brush;
+	brush.outline_opacity = 1.0f;
+	brush.outline_width = 2.0f;
+	brush.outline_color[0] = 1.0f;
+	brush.outline_color[1] = 0.0f;
+	brush.outline_color[2] = 0.0f;
+
+	const int points = 64;
+	float previous_x = x + radius_x;
+	float previous_y = y;
+	for (int i = 1; i <= points; i++)
+	{
+		const float angle = 6.2831853f * i / points;
+		const float point_x = x + radius_x * std::cos(angle);
+		const float point_y = y + radius_y * std::sin(angle);
+		graphics::drawLine(previous_x, previous_y, point_x, point_y, brush);
+		previous_x = point_x;
+		previous_y = point_y;
+	}
+}
+
 void EllipseObstacle::draw()
 {
 	if (DEBUG_DRAW_COLLISION_BOXES)
@@ -97,6 +121,9 @@ void EllipseObstacle::draw()
 			previous_y = point_y;
 		}
 	}
+
+	if (DEBUG_DRAW_COLLISION_BOXES)
+		drawDebugBox();
 
 	WorldObject::draw();
 }

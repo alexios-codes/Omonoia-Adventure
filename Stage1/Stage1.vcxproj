@@ -209,6 +209,14 @@
     <ClInclude Include="overlay.h" />
     <ClInclude Include="uistyle.h" />
     <ClInclude Include="worldobject.h" />
+    <ClInclude Include="ticketmachine.h" />
+    <ClInclude Include="crate.h" />
+    <ClInclude Include="validator.h" />
+    <ClInclude Include="turnstilegates.h" />
+    <ClInclude Include="beggar.h" />
+    <ClInclude Include="wetfloorsign.h" />
+    <ClInclude Include="manhole.h" />
+    <ClInclude Include="metroexit.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

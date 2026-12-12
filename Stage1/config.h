@@ -60,7 +60,7 @@
 
 // Show a thin white outline of the area each obstacle forbids to the player (debug helper).
 // false = the collision boxes are invisible.
-#define DEBUG_DRAW_COLLISION_BOXES false
+#define DEBUG_DRAW_COLLISION_BOXES true
 
 // The background pictures (omonia_bg.png, metro_bg.png) are 1280x720 pixels and are
 // stretched over the whole canvas. Obstacles are measured in pixels of the picture,

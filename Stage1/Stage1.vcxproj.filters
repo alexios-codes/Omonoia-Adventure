@@ -182,5 +182,29 @@
     <ClInclude Include="cleanbottle.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ticketmachine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="crate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="validator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="turnstilegates.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="beggar.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="wetfloorsign.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="manhole.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="metroexit.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

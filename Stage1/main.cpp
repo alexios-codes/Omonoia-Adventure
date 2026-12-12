@@ -19,7 +19,7 @@ int main()
 	Game mygame;
 
 	// Create a 1200x675 window
-	graphics::createWindow(WINDOW_WIDTH, WINDOW_HIGHT, "Tutorial");
+	graphics::createWindow(WINDOW_WIDTH, WINDOW_HIGHT, "Omonoia Adventure");
 
 	// Borderless fullscreen. SGG requires this call right after the window creation
 	if (START_FULLSCREEN)

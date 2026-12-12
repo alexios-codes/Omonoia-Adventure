@@ -11,6 +11,7 @@ class EllipseObstacle : public Obstacle
 protected:
 	bool contains(float px, float py, float margin) const override;
 	void drawGlow() const override;
+	void drawDebugBox() const override;
 
 public:
 	explicit EllipseObstacle(const Box& box);
