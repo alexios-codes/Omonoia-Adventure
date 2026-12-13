@@ -230,6 +230,10 @@
     <ClInclude Include="wetfloorsign.h" />
     <ClInclude Include="manhole.h" />
     <ClInclude Include="metroexit.h" />
+    <ClInclude Include="servicedoor.h" />
+    <ClInclude Include="exitgates.h" />
+    <ClInclude Include="trackstairs.h" />
+    <ClInclude Include="tracks.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

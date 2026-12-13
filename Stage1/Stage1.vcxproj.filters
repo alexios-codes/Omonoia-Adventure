@@ -227,6 +227,18 @@
     <ClInclude Include="metroexit.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="servicedoor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="exitgates.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="trackstairs.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="tracks.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="shopscreen.h">
       <Filter>Header Files</Filter>
     </ClInclude>
