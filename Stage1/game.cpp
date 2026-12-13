@@ -3,6 +3,7 @@
 #include "storyscene.h"
 #include "omoniascene.h"
 #include "metroscene.h"
+#include "victoriascene.h"
 #include "config.h"
 #include "graphics.h"
 
@@ -12,6 +13,7 @@ void Game::init()
 	scenes[SceneId::Story] = std::make_unique<StoryScene>();
 	scenes[SceneId::Omonia] = std::make_unique<OmoniaScene>(context);
 	scenes[SceneId::Metro] = std::make_unique<MetroScene>(context);
+	scenes[SceneId::Victoria] = std::make_unique<VictoriaScene>(context);
 
 	for (auto& entry : scenes)
 		entry.second->init();

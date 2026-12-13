@@ -41,8 +41,8 @@ void MetroScene::buildObjects()
 	add<Validator>(boxFromImage(375.0f, 355.0f, 421.0f, 410.0f));
 	add<Validator>(boxFromImage(819.0f, 358.0f, 864.0f, 408.0f));
 
-	// The turnstiles and the escalators to the trains
-	add<TurnstileGates>(boxFromImage(411.0f, 390.0f, 828.0f, 628.0f));
+	// The turnstiles and the escalators to the trains: with a ticket they lead to Victoria station
+	add<TurnstileGates>(boxFromImage(411.0f, 390.0f, 828.0f, 628.0f), [this]() { requestScene(SceneId::Victoria); });
 
 	// The man sitting on the floor (bottom left): clicking on him (when close) opens his window
 	add<Beggar>(boxFromImage(191.0f, 509.0f, 399.0f, 627.0f), [this]() { requestOverlay(OverlayId::HomelessMan); });
