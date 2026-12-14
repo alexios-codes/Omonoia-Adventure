@@ -4,16 +4,19 @@
 #include "omoniascene.h"
 #include "metroscene.h"
 #include "victoriascene.h"
+#include "mazescene.h"
 #include "config.h"
 #include "graphics.h"
 
 void Game::init()
 {
 	scenes[SceneId::Title] = std::make_unique<TitleScene>();
-	scenes[SceneId::Story] = std::make_unique<StoryScene>();
+	scenes[SceneId::Story] = std::make_unique<StoryScene>("story_slide_", STORY_SLIDE_COUNT, SceneId::Omonia);
 	scenes[SceneId::Omonia] = std::make_unique<OmoniaScene>(context);
 	scenes[SceneId::Metro] = std::make_unique<MetroScene>(context);
 	scenes[SceneId::Victoria] = std::make_unique<VictoriaScene>(context);
+	scenes[SceneId::RunStory] = std::make_unique<StoryScene>("run_slide_", RUN_STORY_SLIDE_COUNT, SceneId::Maze);
+	scenes[SceneId::Maze] = std::make_unique<MazeScene>(context);
 
 	for (auto& entry : scenes)
 		entry.second->init();

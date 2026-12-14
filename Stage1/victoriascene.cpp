@@ -29,8 +29,8 @@ void VictoriaScene::buildObjects()
 	add<Validator>(boxFromImage(960.0f, 122.0f, 1005.0f, 178.0f));
 	add<Validator>(boxFromImage(951.0f, 367.0f, 1009.0f, 425.0f));
 
-	// The exit gates and the way out (right side)
-	add<ExitGates>(boxFromImage(1004.0f, 56.0f, 1280.0f, 476.0f));
+	// The exit gates and the way out (right side): they lead to the story of the run to the AUEB
+	add<ExitGates>(boxFromImage(1004.0f, 56.0f, 1280.0f, 476.0f), [this]() { requestScene(SceneId::RunStory); });
 
 	// The barrier and the steps down to the tracks (bottom left), with the danger sign
 	add<TrackStairs>(boxFromImage(6.0f, 411.0f, 130.0f, 521.0f));

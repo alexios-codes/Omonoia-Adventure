@@ -18,6 +18,9 @@
 // Number of story_slide_N.png images shown after the title screen
 #define STORY_SLIDE_COUNT 5
 
+// Number of run_slide_N.png images of the second story (from Victoria square to the AUEB building)
+#define RUN_STORY_SLIDE_COUNT 6
+
 // Player sprite is a square of PLAYER_SIZE x PLAYER_SIZE canvas units
 #define PLAYER_SIZE 90.0f
 

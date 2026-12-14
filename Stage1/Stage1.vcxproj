@@ -173,6 +173,7 @@
     <ClCompile Include="titlescene.cpp" />
     <ClCompile Include="worldobject.cpp" />
     <ClCompile Include="victoriascene.cpp" />
+    <ClCompile Include="mazescene.cpp" />
     <ClCompile Include="homelessmanscreen.cpp" />
     <ClCompile Include="shopscreen.cpp" />
     <ClCompile Include="salesman.cpp" />
@@ -217,6 +218,7 @@
     <ClInclude Include="uistyle.h" />
     <ClInclude Include="worldobject.h" />
     <ClInclude Include="victoriascene.h" />
+    <ClInclude Include="mazescene.h" />
     <ClInclude Include="homelessmanscreen.h" />
     <ClInclude Include="shopscreen.h" />
     <ClInclude Include="salesman.h" />

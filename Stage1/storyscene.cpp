@@ -3,12 +3,17 @@
 #include "graphics.h"
 #include <string>
 
+StoryScene::StoryScene(const std::string& slide_prefix, int slide_count, SceneId next_scene)
+	: slide_prefix(slide_prefix), slide_count(slide_count), next_scene(next_scene)
+{
+}
+
 void StoryScene::init()
 {
-	// story_slide_1.png ... story_slide_N.png, each one covers the whole canvas
-	for (int i = 1; i <= STORY_SLIDE_COUNT; i++)
+	// <prefix>1.png ... <prefix>N.png, each one covers the whole canvas
+	for (int i = 1; i <= slide_count; i++)
 	{
-		slides.push_back(std::make_unique<StaticImage>("story_slide_" + std::to_string(i) + ".png",
+		slides.push_back(std::make_unique<StaticImage>(slide_prefix + std::to_string(i) + ".png",
 			CANVAS_WIDTH / 2.0f, CANVAS_HIGHT / 2.0f, CANVAS_WIDTH, CANVAS_HIGHT));
 		slides.back()->init();
 	}
@@ -35,8 +40,8 @@ void StoryScene::update(float dt)
 	}
 	else
 	{
-		// After the last slide the real game starts
-		requestScene(SceneId::Omonia);
+		// After the last slide the story is over and the next scene starts
+		requestScene(next_scene);
 	}
 }
 
