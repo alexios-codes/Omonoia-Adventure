@@ -176,7 +176,8 @@ void MazeScene::buildDoors()
 
 	// Bottom wall
 	add<LockedDoor>(doorBox(302.0f, 599.0f, 338.0f, 613.0f), "A516");
-	add<RoomDoor>(doorBox(622.0f, 599.0f, 658.0f, 613.0f), "GR405");
+	// The right door: it leads to the office of professor GP
+	add<RoomDoor>(doorBox(622.0f, 599.0f, 658.0f, 613.0f), "GR405", [this]() { requestScene(SceneId::OfficeStory); });
 	add<LockedDoor>(doorBox(942.0f, 599.0f, 978.0f, 613.0f), "A412");
 }
 

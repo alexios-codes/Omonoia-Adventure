@@ -27,6 +27,17 @@ void Button::update(float)
 
 void Button::draw()
 {
-	graphics::drawRect(x, y, width, height, ui::outlineBrush(hovered ? 0.28f : 0.10f, hovered ? 1.0f : 0.5f));
+	graphics::Brush brush = ui::outlineBrush(hovered ? 0.28f : 0.10f, hovered ? 1.0f : 0.5f);
+	if (tinted)
+	{
+		for (int i = 0; i < 3; i++)
+		{
+			brush.fill_color[i] = tint[i];
+			brush.outline_color[i] = tint[i];
+		}
+		brush.fill_opacity = 0.45f;
+		brush.outline_opacity = 1.0f;
+	}
+	graphics::drawRect(x, y, width, height, brush);
 	ui::drawTextCentered(x, y, height * 0.45f, label);
 }

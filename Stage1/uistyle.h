@@ -2,7 +2,9 @@
 #include "config.h"
 #include "graphics.h"
 #include <iostream>
+#include <sstream>
 #include <string>
+#include <vector>
 
 // The look of the user interface (inventory, kiosk window, messages, buttons): the same dark panel,
 // white outlines and gold coin everywhere, so every window of the game looks like it belongs together.
@@ -18,6 +20,33 @@ namespace ui
 	inline float textWidth(const std::string& text, float size)
 	{
 		return static_cast<float>(text.size()) * GLYPH_WIDTH * size;
+	}
+
+	// Splits the text into lines that are not wider than max_width (words are never cut)
+	inline std::vector<std::string> wrapText(const std::string& text, float size, float max_width)
+	{
+		std::vector<std::string> lines;
+		std::istringstream words(text);
+		std::string word;
+		std::string line;
+
+		while (words >> word)
+		{
+			const std::string longer = line.empty() ? word : line + " " + word;
+			if (line.empty() || textWidth(longer, size) <= max_width)
+			{
+				line = longer;
+			}
+			else
+			{
+				lines.push_back(line);
+				line = word;
+			}
+		}
+		if (!line.empty())
+			lines.push_back(line);
+
+		return lines;
 	}
 
 	// Makes the UI font the current one (it costs nothing once the font is loaded).

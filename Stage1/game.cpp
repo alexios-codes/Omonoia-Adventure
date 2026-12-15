@@ -5,11 +5,15 @@
 #include "metroscene.h"
 #include "victoriascene.h"
 #include "mazescene.h"
+#include "quizscene.h"
+#include "questions.h"
 #include "config.h"
 #include "graphics.h"
 
-void Game::init()
+void Game::createScenes()
 {
+	scenes.clear();
+
 	scenes[SceneId::Title] = std::make_unique<TitleScene>();
 	scenes[SceneId::Story] = std::make_unique<StoryScene>("story_slide_", STORY_SLIDE_COUNT, SceneId::Omonia);
 	scenes[SceneId::Omonia] = std::make_unique<OmoniaScene>(context);
@@ -18,8 +22,27 @@ void Game::init()
 	scenes[SceneId::RunStory] = std::make_unique<StoryScene>("run_slide_", RUN_STORY_SLIDE_COUNT, SceneId::Maze);
 	scenes[SceneId::Maze] = std::make_unique<MazeScene>(context);
 
+	// The office of professor GP: the dialogue, the questions and the two possible endings
+	scenes[SceneId::OfficeStory] = std::make_unique<StoryScene>("office_slide_", OFFICE_STORY_SLIDE_COUNT, SceneId::Quiz);
+	scenes[SceneId::Quiz] = std::make_unique<QuizScene>(cppTheoryQuestions(), QUIZ_PASS_SCORE, SceneId::GameWon, SceneId::GameOver);
+	scenes[SceneId::GameOver] = std::make_unique<StoryScene>("game_over_", 1, SceneId::Title);
+	scenes[SceneId::GameWon] = std::make_unique<StoryScene>("game_won_", 1, SceneId::Title);
+
 	for (auto& entry : scenes)
 		entry.second->init();
+}
+
+void Game::startNewGame()
+{
+	wallet = Wallet{ START_COINS };
+	inventory = Inventory{};
+	message_board.init();
+	createScenes();
+}
+
+void Game::init()
+{
+	createScenes();
 
 	coin_counter.init();
 	message_board.init();
@@ -39,6 +62,10 @@ void Game::init()
 
 void Game::changeScene(SceneId next)
 {
+	// Coming back to the title screen from the end of the game: a new game starts from scratch
+	if (next == SceneId::Title && current_scene != SceneId::Title)
+		startNewGame();
+
 	auto it = scenes.find(next);
 	if (it == scenes.end())
 		return;

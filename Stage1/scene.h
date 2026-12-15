@@ -12,7 +12,11 @@ enum class SceneId
 	Metro,
 	Victoria,
 	RunStory,
-	Maze
+	Maze,
+	OfficeStory,
+	Quiz,
+	GameOver,
+	GameWon
 };
 
 // A scene is one "screen" of the game: the title screen, the story, a location...

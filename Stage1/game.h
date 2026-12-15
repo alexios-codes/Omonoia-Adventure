@@ -52,6 +52,12 @@ class Game
 	float fade_time = 0.0f;                  // ms passed in the current half
 	SceneId pending_scene = SceneId::None;   // the scene we are fading to
 
+	// Creates all the scenes (from scratch) and initialises them
+	void createScenes();
+
+	// Everything starts again: the coins, the inventory and every scene
+	void startNewGame();
+
 	void changeScene(SceneId next);
 	void updateInventoryKey();
 	Overlay* activeOverlay() const;   // the open overlay, or nullptr

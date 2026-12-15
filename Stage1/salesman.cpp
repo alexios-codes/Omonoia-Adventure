@@ -3,7 +3,6 @@
 #include "graphics.h"
 #include "uistyle.h"
 #include <algorithm>
-#include <sstream>
 
 static const char* SALESMAN_PICTURE = "salesman.png";
 static const float BUBBLE_GAP = 14.0f;
@@ -21,28 +20,7 @@ void Salesman::update(float)
 
 std::vector<std::string> Salesman::wrap(const std::string& text, float size, float max_width)
 {
-	std::vector<std::string> lines;
-	std::istringstream words(text);
-	std::string word;
-	std::string line;
-
-	while (words >> word)
-	{
-		const std::string longer = line.empty() ? word : line + " " + word;
-		if (line.empty() || ui::textWidth(longer, size) <= max_width)
-		{
-			line = longer;
-		}
-		else
-		{
-			lines.push_back(line);
-			line = word;
-		}
-	}
-	if (!line.empty())
-		lines.push_back(line);
-
-	return lines;
+	return ui::wrapText(text, size, max_width);
 }
 
 void Salesman::draw()

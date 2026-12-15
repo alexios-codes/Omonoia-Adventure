@@ -218,6 +218,12 @@
     <ClCompile Include="mazescene.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="quizscene.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="questions.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="lockeddoor.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -264,6 +270,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="mazescene.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="quizscene.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="questions.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="playersettings.h">

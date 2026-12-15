@@ -21,6 +21,13 @@
 // Number of run_slide_N.png images of the second story (from Victoria square to the AUEB building)
 #define RUN_STORY_SLIDE_COUNT 6
 
+// Number of office_slide_N.png images of the story in the office of professor GP (the dialogue
+// before the questions)
+#define OFFICE_STORY_SLIDE_COUNT 7
+
+// How many questions of the quiz the player has to answer correctly to pass
+#define QUIZ_PASS_SCORE 2
+
 // Player sprite is a square of PLAYER_SIZE x PLAYER_SIZE canvas units
 #define PLAYER_SIZE 90.0f
 
