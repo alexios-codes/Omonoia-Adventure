@@ -46,8 +46,8 @@ bool WorldObject::updateHighlight(float player_x, float player_y)
 	const float mouse_x = graphics::windowToCanvasX(mouse.cur_pos_x);
 	const float mouse_y = graphics::windowToCanvasY(mouse.cur_pos_y);
 
-	// "Close" means: the player is within INTERACT_RANGE of the area it is not allowed to enter
-	const bool player_is_close = contains(player_x, player_y, PLAYER_COLLISION_HALF_SIZE + INTERACT_RANGE);
+	// "Close" means: the player is within interactRange() of the area it is not allowed to enter
+	const bool player_is_close = contains(player_x, player_y, player_half_size + interactRange());
 
 	// "Hovering" means: the mouse is exactly over the object
 	const bool mouse_is_over = contains(mouse_x, mouse_y, 0.0f);

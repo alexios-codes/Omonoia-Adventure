@@ -31,7 +31,7 @@ void LocationScene::update(float dt)
 	// The player is created only once, after a short delay since the program started
 	if (!player && graphics::getGlobalTime() > PLAYER_SPAWN_DELAY_MS)
 	{
-		player = std::make_unique<Player>(objects, context, player_start_x, player_start_y);
+		player = std::make_unique<Player>(objects, context, player_start_x, player_start_y, player_settings);
 		player->init();
 		onPlayerSpawned();
 	}

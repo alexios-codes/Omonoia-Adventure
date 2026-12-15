@@ -25,8 +25,8 @@ void Obstacle::draw()
 		zone.outline_color[0] = 1.0f;
 		zone.outline_color[1] = 1.0f;
 		zone.outline_color[2] = 1.0f;
-		graphics::drawRect(x, y, width + PLAYER_COLLISION_HALF_SIZE * 2.0f,
-			height + PLAYER_COLLISION_HALF_SIZE * 2.0f, zone);
+		graphics::drawRect(x, y, width + player_half_size * 2.0f,
+			height + player_half_size * 2.0f, zone);
 
 		drawDebugBox();
 	}

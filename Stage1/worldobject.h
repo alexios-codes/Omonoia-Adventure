@@ -24,6 +24,14 @@ protected:
 	// True while the player is close to the object AND the mouse is over it: it glows
 	bool highlighted = false;
 
+	// Half of the side of the collision square of the player in this location (the location
+	// tells it to the object when it adds it)
+	float player_half_size = PLAYER_COLLISION_HALF_SIZE;
+
+	// How close the player must be (to the area it is not allowed to enter) to use the object.
+	// A derived class can change it.
+	virtual float interactRange() const { return INTERACT_RANGE; }
+
 	// True if the point is inside the shape of the object, made bigger by margin
 	virtual bool contains(float px, float py, float margin) const;
 
@@ -40,6 +48,8 @@ protected:
 
 public:
 	explicit WorldObject(const Box& box);
+
+	void setPlayerHalfSize(float half_size) { player_half_size = half_size; }
 
 	// True if a player whose centre is at (px, py) and whose collision square has the
 	// given half size cannot be there because of this object

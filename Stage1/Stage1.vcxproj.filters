@@ -218,6 +218,9 @@
     <ClCompile Include="mazescene.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="lockeddoor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClInclude Include="beggar.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -261,6 +264,21 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="mazescene.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="playersettings.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="mazewall.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="classroomdoor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="lockeddoor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="roomdoor.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

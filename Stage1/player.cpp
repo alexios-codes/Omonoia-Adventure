@@ -1,10 +1,12 @@
 #include "player.h"
 #include "config.h"
 #include "graphics.h"
+#include <algorithm>
 #include <cmath>
 
-Player::Player(const ObjectList& objects, GameContext& context, float start_x, float start_y)
-	: objects(objects), context(context), start_x(start_x), start_y(start_y),
+Player::Player(const ObjectList& objects, GameContext& context, float start_x, float start_y,
+	const PlayerSettings& settings)
+	: objects(objects), context(context), settings(settings), start_x(start_x), start_y(start_y),
 	pos_x(start_x), pos_y(start_y), target_x(start_x), target_y(start_y)
 {
 }
@@ -24,7 +26,7 @@ bool Player::collides(float next_x, float next_y) const
 {
 	for (const auto& object : objects)
 	{
-		if (object->blocks(next_x, next_y, PLAYER_COLLISION_HALF_SIZE))
+		if (object->blocks(next_x, next_y, settings.collision_half_size))
 			return true;
 	}
 	return false;
@@ -98,16 +100,41 @@ void Player::moveTowardsTarget(float dx, float dy, float distance, float dt)
 		next_y = pos_y + dy / distance * movement;
 	}
 
-	if (collides(next_x, next_y))
-	{
-		// Hitting an obstacle stops the movement immediately
-		stopMoving();
-	}
-	else
+	if (!collides(next_x, next_y))
 	{
 		pos_x = next_x;
 		pos_y = next_y;
 	}
+	else if (!settings.slides_along_walls || !slideAlongWall(dx, dy, movement))
+	{
+		// Hitting an obstacle stops the movement immediately
+		stopMoving();
+	}
+}
+
+bool Player::slideAlongWall(float dx, float dy, float movement)
+{
+	// How far each axis can go towards the target in this frame (full speed on one axis)
+	const float step_x = std::copysign(std::min(movement, std::fabs(dx)), dx);
+	const float step_y = std::copysign(std::min(movement, std::fabs(dy)), dy);
+
+	const bool x_is_free = step_x != 0.0f && !collides(pos_x + step_x, pos_y);
+	const bool y_is_free = step_y != 0.0f && !collides(pos_x, pos_y + step_y);
+
+	// If both are free (the player hit a corner) the axis with more way to go is chosen
+	if (x_is_free && (!y_is_free || std::fabs(dx) >= std::fabs(dy)))
+	{
+		pos_x += step_x;
+		return true;
+	}
+	if (y_is_free)
+	{
+		pos_y += step_y;
+		return true;
+	}
+
+	// Blocked in both directions: nothing to slide along
+	return false;
 }
 
 void Player::updateAnimation(float dt)
@@ -173,5 +200,5 @@ void Player::draw()
 	br.texture = currentTexture();
 
 	// The sprite is centred on the position of the player
-	graphics::drawRect(pos_x, pos_y, PLAYER_SIZE, PLAYER_SIZE, br);
+	graphics::drawRect(pos_x, pos_y, settings.size, settings.size, br);
 }

@@ -3,6 +3,7 @@
 #include "worldobject.h"
 #include "gamecontext.h"
 #include "config.h"
+#include "playersettings.h"
 #include <string>
 
 // The hero of the game. It walks to the point the user clicks with the mouse
@@ -14,6 +15,9 @@ class Player : public GameObject
 
 	// What the player has and sees (shared by the whole game, see Game)
 	GameContext& context;
+
+	// The size of the player and how it collides in this location
+	PlayerSettings settings;
 
 	// Current position in the canvas
 	// Where the player appears in the location
@@ -46,12 +50,14 @@ class Player : public GameObject
 	void readMouseTarget();
 	void updateDirection(float dx, float dy);
 	void moveTowardsTarget(float dx, float dy, float distance, float dt);
+	bool slideAlongWall(float dx, float dy, float movement);
 	void updateAnimation(float dt);
 	void clampToCanvas();
 	std::string currentTexture() const;
 
 public:
-	Player(const ObjectList& objects, GameContext& context, float start_x, float start_y);
+	Player(const ObjectList& objects, GameContext& context, float start_x, float start_y,
+		const PlayerSettings& settings = PlayerSettings());
 
 	// Cancels the current walk: the player stands still where it is
 	void stopMoving();

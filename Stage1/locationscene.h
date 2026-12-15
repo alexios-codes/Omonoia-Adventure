@@ -3,6 +3,7 @@
 #include "staticimage.h"
 #include "worldobject.h"
 #include "player.h"
+#include "playersettings.h"
 #include "gamecontext.h"
 #include <memory>
 #include <string>
@@ -28,6 +29,10 @@ protected:
 	float player_start_x = PLAYER_START_X;
 	float player_start_y = PLAYER_START_Y;
 
+	// The size of the player and how it collides in this location. A location can change it in
+	// its constructor (the maze has narrow corridors, so the player is smaller there).
+	PlayerSettings player_settings;
+
 	// Creates all the objects of this location (with add<...>())
 	virtual void buildObjects() = 0;
 
@@ -38,6 +43,7 @@ protected:
 	{
 		auto object = std::make_unique<T>(std::forward<Args>(args)...);
 		T& reference = *object;
+		reference.setPlayerHalfSize(player_settings.collision_half_size);
 		objects.push_back(std::move(object));
 		return reference;
 	}
