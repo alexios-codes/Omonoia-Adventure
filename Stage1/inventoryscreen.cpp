@@ -1,6 +1,7 @@
 #include "inventoryscreen.h"
 #include "config.h"
 #include "graphics.h"
+#include "uistyle.h"
 #include <string>
 
 // Layout of the window, in canvas units
@@ -10,7 +11,6 @@ static const float PADDING = 22.0f;
 static const float TITLE_HEIGHT = 38.0f;
 static const float TITLE_SIZE = 22.0f;
 static const float HINT_SIZE = 16.0f;
-static const float DIGIT_WIDTH = 0.6f;   // width of a character of the font, relative to its size
 
 InventoryScreen::InventoryScreen(const Inventory& inventory)
 	: inventory(inventory)
@@ -88,21 +88,12 @@ void InventoryScreen::draw()
 		}
 	}
 
-	// Title and hint (the font is set every time, it costs nothing once it is loaded)
-	graphics::setFont(assetPath(UI_FONT));
-
-	graphics::Brush text;
-	text.fill_color[0] = 1.0f;
-	text.fill_color[1] = 1.0f;
-	text.fill_color[2] = 1.0f;
-	text.outline_opacity = 0.0f;
-
+	// Title and hint
 	const float title_baseline = panel_top + PADDING + 18.0f;
-	graphics::drawText(panel_left + PADDING, title_baseline, TITLE_SIZE, "INVENTORY", text);
+	ui::drawText(panel_left + PADDING, title_baseline, TITLE_SIZE, "INVENTORY");
 
-	// The hint is aligned to the right edge of the panel (all the characters have the same width)
+	// The hint is aligned to the right edge of the panel
 	const std::string hint = "[I] close";
-	const float hint_width = hint.size() * DIGIT_WIDTH * HINT_SIZE;
-	text.fill_opacity = 0.6f;
-	graphics::drawText(panel_left + panel_width - PADDING - hint_width, title_baseline, HINT_SIZE, hint, text);
+	const float hint_width = ui::textWidth(hint, HINT_SIZE);
+	ui::drawText(panel_left + panel_width - PADDING - hint_width, title_baseline, HINT_SIZE, hint, 1.0f, 1.0f, 1.0f, 0.6f);
 }

@@ -10,8 +10,12 @@
 // white outlines and gold coin everywhere, so every window of the game looks like it belongs together.
 namespace ui
 {
-	// The UI font is monospaced: every character is this wide, relative to the size of the text
-	constexpr float GLYPH_WIDTH = 0.6f;
+	// Every character of the text takes a cell of this width, relative to the size of the text.
+	// SGG itself does not use the width of the characters of the font: it spaces the letters by the
+	// width of their picture, so spaces collapse and the text cannot be measured. That is why
+	// drawText() below places each character in its own cell of this width: the text always looks
+	// the same and its width is exactly characters * GLYPH_WIDTH * size.
+	constexpr float GLYPH_WIDTH = 0.62f;
 
 	// drawText() wants the lower left corner of the text. To centre a line of text vertically
 	// around a point, its baseline is put this much (relative to the size) below that point.
@@ -88,12 +92,20 @@ namespace ui
 		return brush;
 	}
 
-	// Text with its lower left corner at (x, baseline_y)
+	// Text with its lower left corner at (x, baseline_y). Each character is drawn in its own cell
+	// (see GLYPH_WIDTH), so the result always has the width textWidth() says.
 	inline void drawText(float x, float baseline_y, float size, const std::string& text,
 		float r = 1.0f, float g = 1.0f, float b = 1.0f, float opacity = 1.0f)
 	{
 		useFont();
-		graphics::drawText(x, baseline_y, size, text, fillBrush(r, g, b, opacity));
+		const graphics::Brush brush = fillBrush(r, g, b, opacity);
+		const float cell = GLYPH_WIDTH * size;
+
+		for (size_t i = 0; i < text.size(); i++)
+		{
+			if (text[i] != ' ')
+				graphics::drawText(x + i * cell, baseline_y, size, std::string(1, text[i]), brush);
+		}
 	}
 
 	// Text centred on (cx, cy)

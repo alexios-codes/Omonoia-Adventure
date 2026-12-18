@@ -132,7 +132,6 @@ MazeScene::MazeScene(GameContext& context)
 
 	player_settings.size = MAZE_PLAYER_SIZE;
 	player_settings.collision_half_size = MAZE_PLAYER_COLLISION_HALF_SIZE;
-	player_settings.slides_along_walls = true;
 }
 
 // The box of a door, measured on the picture, a little bigger than the drawing of the door
@@ -176,7 +175,6 @@ void MazeScene::buildDoors()
 
 	// Bottom wall
 	add<LockedDoor>(doorBox(302.0f, 599.0f, 338.0f, 613.0f), "A516");
-	// The right door: it leads to the office of professor GP
 	add<RoomDoor>(doorBox(622.0f, 599.0f, 658.0f, 613.0f), "GR405", [this]() { requestScene(SceneId::OfficeStory); });
 	add<LockedDoor>(doorBox(942.0f, 599.0f, 978.0f, 613.0f), "A412");
 }
