@@ -6,6 +6,7 @@
 #include "victoriascene.h"
 #include "mazescene.h"
 #include "quizscene.h"
+#include "officehallscene.h"
 #include "questions.h"
 #include "config.h"
 #include "graphics.h"
@@ -22,6 +23,12 @@ void Game::createScenes()
 	scenes[SceneId::RunStory] = std::make_unique<StoryScene>("run_slide_", RUN_STORY_SLIDE_COUNT, SceneId::Maze);
 	scenes[SceneId::Maze] = std::make_unique<MazeScene>(context);
 
+	// The easter egg: the story in the tunnels, which ends right in front of office GR405
+	scenes[SceneId::TunnelStory] = std::make_unique<StoryScene>("tunnel_slide_", TUNNEL_STORY_SLIDE_COUNT, SceneId::OfficeHall);
+	scenes[SceneId::OfficeHall] = std::make_unique<OfficeHallScene>(context);
+	// Through the tunnels he is not late: the professor accepts the project without questions
+	scenes[SceneId::EarlyOfficeStory] = std::make_unique<StoryScene>("early_office_slide_", EARLY_OFFICE_STORY_SLIDE_COUNT, SceneId::GameWon);
+
 	// The office of professor GP: the dialogue, the questions and the two possible endings
 	scenes[SceneId::OfficeStory] = std::make_unique<StoryScene>("office_slide_", OFFICE_STORY_SLIDE_COUNT, SceneId::Quiz);
 	scenes[SceneId::Quiz] = std::make_unique<QuizScene>(cppTheoryQuestions(), QUIZ_PASS_SCORE, SceneId::GameWon, SceneId::GameOver);
@@ -36,6 +43,7 @@ void Game::startNewGame()
 {
 	wallet = Wallet{ START_COINS };
 	inventory = Inventory{};
+	homeless_man_screen.reset();
 	message_board.init();
 	createScenes();
 }

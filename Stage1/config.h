@@ -25,6 +25,14 @@
 // before the questions)
 #define OFFICE_STORY_SLIDE_COUNT 7
 
+// Number of tunnel_slide_N.png images of the easter egg story (from Victoria station through the
+// tunnels to the AUEB building)
+#define TUNNEL_STORY_SLIDE_COUNT 8
+
+// Number of early_office_slide_N.png images: the story in the office when the player took the
+// tunnels and is on time (no questions)
+#define EARLY_OFFICE_STORY_SLIDE_COUNT 4
+
 // How many questions of the quiz the player has to answer correctly to pass
 #define QUIZ_PASS_SCORE 2
 

@@ -218,6 +218,12 @@
     <ClCompile Include="mazescene.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="trackstairs.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="officehallscene.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="quizscene.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -270,6 +276,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="mazescene.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="tunnelkey.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="hallwall.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="officehallscene.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="quizscene.h">

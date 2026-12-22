@@ -33,7 +33,8 @@ void VictoriaScene::buildObjects()
 	add<ExitGates>(boxFromImage(1004.0f, 56.0f, 1280.0f, 476.0f), [this]() { requestScene(SceneId::RunStory); });
 
 	// The barrier and the steps down to the tracks (bottom left), with the danger sign
-	add<TrackStairs>(boxFromImage(6.0f, 411.0f, 130.0f, 521.0f));
+	// With the key of the homeless man it leads to the story of the tunnels (the easter egg)
+	add<TrackStairs>(boxFromImage(6.0f, 411.0f, 130.0f, 521.0f), [this]() { requestScene(SceneId::TunnelStory); });
 
 	// The tracks. The top of the box is the start of the yellow safety strip of the platform
 	// (y = 450). The player's feet are about 45 canvas units under the centre that collides, so

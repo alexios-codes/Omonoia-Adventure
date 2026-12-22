@@ -14,6 +14,9 @@ enum class SceneId
 	RunStory,
 	Maze,
 	OfficeStory,
+	TunnelStory,
+	OfficeHall,
+	EarlyOfficeStory,
 	Quiz,
 	GameOver,
 	GameWon
